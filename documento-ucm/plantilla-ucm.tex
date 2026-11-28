@@ -1,0 +1,273 @@
+$passoptions.latex()$
+\documentclass[
+$for(babel-otherlangs)$
+  $babel-otherlangs$,
+$endfor$
+$if(babel-lang)$
+  $babel-lang$,
+$endif$
+$if(fontsize)$
+  $fontsize$,
+$else$
+  11pt,
+$endif$
+  a4paper,
+$for(classoption)$
+  $classoption$$sep$,
+$endfor$
+]{article}
+
+\usepackage{xcolor}
+\usepackage[
+  top=2.4cm,
+  bottom=2.5cm,
+  left=2.4cm,
+  right=2.4cm,
+  headheight=16pt,
+  headsep=0.9cm,
+  footskip=1.1cm
+]{geometry}
+\usepackage{amsmath,amssymb}
+
+$if(numbersections)$
+\setcounter{secnumdepth}{$if(secnumdepth)$$secnumdepth$$else$3$endif$}
+$else$
+\setcounter{secnumdepth}{-\maxdimen}
+$endif$
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{microtype}
+
+$common.latex()$
+
+% --- Paleta institucional UCM ---
+\definecolor{ucmred}{RGB}{183, 18, 52}
+\definecolor{ucmdark}{RGB}{33, 40, 48}
+\definecolor{ucmgray}{RGB}{95, 103, 112}
+\definecolor{ucmlight}{RGB}{247, 248, 250}
+\definecolor{ucmborder}{RGB}{215, 220, 226}
+\definecolor{calloutbg}{RGB}{253, 248, 242}
+\definecolor{calloutborder}{RGB}{183, 18, 52}
+
+% --- Ajustes de idioma español ---
+\makeatletter
+\@ifpackageloaded{babel}{
+  \addto\captionsspanish{%
+    \renewcommand{\tablename}{Tabla}%
+    \renewcommand{\listtablename}{Índice de tablas}%
+  }
+}{}
+\makeatother
+
+% --- Paquetes de maquetación institucional ---
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{colortbl}
+\usepackage[breakable,skins]{tcolorbox}
+
+% --- Interlineado y párrafos ---
+\setstretch{1.12}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+% --- Listas limpias y compactas ---
+\setlist[itemize]{topsep=3pt, itemsep=3pt, parsep=2pt, leftmargin=1.5em}
+\setlist[enumerate]{topsep=3pt, itemsep=4pt, parsep=2pt, leftmargin=1.7em}
+
+% --- Títulos de sección ---
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{ucmred}\raggedright}
+  {\thesection}{0.6em}{}
+  [\vspace{2pt}{\color{ucmred!35}\titlerule[0.6pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{1.4em}{0.6em}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{ucmdark}\raggedright}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.35em}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape\bfseries\color{ucmgray}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.25em}
+
+% --- Tablas más legibles ---
+\renewcommand{\arraystretch}{1.28}
+\makeatletter
+\@ifpackageloaded{booktabs}{
+  \setlength{\heavyrulewidth}{0.9pt}
+  \setlength{\lightrulewidth}{0.45pt}
+}{}
+\makeatother
+
+% --- Bloques de nota / pendientes (blockquotes en Markdown) ---
+\renewenvironment{quote}{%
+  \begin{tcolorbox}[
+    breakable,
+    enhanced,
+    colback=calloutbg,
+    colframe=calloutborder,
+    boxrule=0pt,
+    leftrule=2.5pt,
+    arc=0pt,
+    outer arc=0pt,
+    left=9pt,
+    right=9pt,
+    top=6pt,
+    bottom=6pt,
+    before skip=8pt,
+    after skip=8pt,
+    fontupper=\small\color{ucmdark}
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+% --- Cabeceras y pies de página ---
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{ucmborder}\leaders\hrule height \footrulewidth\hfill}}
+  \fancyfoot[L]{\footnotesize\color{ucmgray}$if(pie)$$pie$$else$$if(date)$$date$$endif$$endif$}
+  \fancyfoot[R]{\footnotesize\color{ucmgray}Página \thepage\ de \pageref*{LastPage}}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ucmborder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{ucmborder}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\bfseries\color{ucmdark}$if(shorttitle)$$shorttitle$$else$$title$$endif$}
+\fancyhead[R]{\footnotesize\color{ucmgray}$if(cabecera_derecha)$$cabecera_derecha$$else$Universidad Complutense de Madrid$endif$}
+\fancyfoot[L]{\footnotesize\color{ucmgray}$if(pie)$$pie$$else$$if(date)$$date$$endif$$endif$}
+\fancyfoot[R]{\footnotesize\color{ucmgray}Página \thepage\ de \pageref*{LastPage}}
+
+% --- Resolución automática del logotipo UCM ---
+\newcommand{\ucmlogopath}{%
+$if(logo)$
+  $logo$%
+$else$
+  \IfFileExists{../core/logo-ucm-rojo.png}{../core/logo-ucm-rojo.png}{/home/jlrisco/git/plantillas/core/logo-ucm-rojo.png}%
+$endif$
+}
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+$after-header-includes.latex()$
+$hypersetup.latex()$
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ucmred,
+  urlcolor=ucmred,
+  citecolor=ucmred
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% --- Membrete institucional en primera página ---
+\noindent
+\begin{minipage}[c]{0.46\textwidth}
+$if(logo)$
+  \includegraphics[height=1.35cm]{$logo$}
+$else$
+  \IfFileExists{../core/logo-ucm-rojo.png}{%
+    \includegraphics[height=1.35cm]{../core/logo-ucm-rojo.png}%
+  }{%
+    \IfFileExists{/home/jlrisco/git/plantillas/core/logo-ucm-rojo.png}{%
+      \includegraphics[height=1.35cm]{/home/jlrisco/git/plantillas/core/logo-ucm-rojo.png}%
+    }{%
+      {\large\bfseries\color{ucmred} UNIVERSIDAD COMPLUTENSE DE MADRID}%
+    }%
+  }
+$endif$
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \raggedleft
+$if(centros)$
+  {\normalsize\bfseries\color{ucmdark}
+  $for(centros)$$centros$$sep$\\[1pt]$endfor$
+  }
+$endif$
+$if(organo)$
+  \\[2pt]{\footnotesize\itshape\color{ucmgray} $organo$}
+$endif$
+\end{minipage}
+
+\vspace{6pt}
+{\color{ucmred}\rule{\textwidth}{1.2pt}}
+\vspace{10pt}
+
+% --- Estado / etiqueta opcional de borrador o acuerdo ---
+$if(estado)$
+{\footnotesize\bfseries\color{ucmred}\MakeUppercase{$estado$}}\par\vspace{3pt}
+$endif$
+
+% --- Título principal y subtítulo ---
+$if(title)$
+{\raggedright\LARGE\bfseries\color{ucmdark}\setstretch{1.15}$title$\par}
+$endif$
+$if(subtitle)$
+\vspace{4pt}
+{\raggedright\large\color{ucmgray}$subtitle$\par}
+$endif$
+
+\vspace{8pt}
+
+% --- Ficha técnica opcional ---
+$if(ficha)$
+\begin{tcolorbox}[
+  enhanced,
+  colback=ucmlight,
+  colframe=ucmred,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=10pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=2pt,
+  after skip=10pt
+]
+\small
+$for(ficha)$
+\noindent\textbf{\color{ucmdark}$ficha.clave$:} $ficha.valor$$sep$\par\vspace{3pt}
+$endfor$
+\end{tcolorbox}
+$endif$
+
+$if(toc)$
+{
+\hypersetup{linkcolor=ucmdark}
+\setcounter{tocdepth}{$if(toc-depth)$$toc-depth$$else$2$endif$}
+\tableofcontents
+\vspace{8pt}
+}
+$endif$
+
+$for(include-before)$
+$include-before$
+$endfor$
+
+$body$
+
+$for(include-after)$
+$include-after$
+$endfor$
+
+\end{document}
