@@ -158,7 +158,7 @@ $common.latex()$
 $if(logo)$
   $logo$%
 $else$
-  \IfFileExists{../core/logo-ucm-rojo.png}{../core/logo-ucm-rojo.png}{/home/jlrisco/git/plantillas/core/logo-ucm-rojo.png}%
+  \IfFileExists{../core/logo-ucm-negro.png}{../core/logo-ucm-negro.png}{/home/jlrisco/git/plantillas/core/logo-ucm-negro.png}%
 $endif$
 }
 
@@ -183,11 +183,11 @@ $hypersetup.latex()$
 $if(logo)$
   \includegraphics[height=1.35cm]{$logo$}
 $else$
-  \IfFileExists{../core/logo-ucm-rojo.png}{%
-    \includegraphics[height=1.35cm]{../core/logo-ucm-rojo.png}%
+  \IfFileExists{../core/logo-ucm-negro.png}{%
+    \includegraphics[height=1.35cm]{../core/logo-ucm-negro.png}%
   }{%
-    \IfFileExists{/home/jlrisco/git/plantillas/core/logo-ucm-rojo.png}{%
-      \includegraphics[height=1.35cm]{/home/jlrisco/git/plantillas/core/logo-ucm-rojo.png}%
+    \IfFileExists{/home/jlrisco/git/plantillas/core/logo-ucm-negro.png}{%
+      \includegraphics[height=1.35cm]{/home/jlrisco/git/plantillas/core/logo-ucm-negro.png}%
     }{%
       {\large\bfseries\color{ucmred} UNIVERSIDAD COMPLUTENSE DE MADRID}%
     }%
@@ -201,6 +201,8 @@ $if(centros)$
   {\normalsize\bfseries\color{ucmdark}
   $for(centros)$$centros$$sep$\\[1pt]$endfor$
   }
+$elseif(centro)$
+  {\normalsize\bfseries\color{ucmdark}$centro$}
 $endif$
 $if(organo)$
   \\[2pt]{\footnotesize\itshape\color{ucmgray} $organo$}

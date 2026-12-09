@@ -12,7 +12,7 @@
 #+SUBTITLE: Parte del tema
 #+AUTHOR: Nombre de la asignatura
 #+DATE: Curso 25/26
-#+BEAMER_HEADER: \institute[UCM]{Dpto. de Arquitectura de Computadores y Automática\\[.5 cm]\includegraphics[scale=0.1]{core/logo-ucm-rojo.png} \\ [0.0 cm]}
+#+BEAMER_HEADER: \institute[UCM]{Dpto. de Arquitectura de Computadores y Automática\\[.5 cm]\includegraphics[height=1.2cm]{core/logo-ucm-negro.png} \\ [0.0 cm]}
 
 * Sección 1
 
